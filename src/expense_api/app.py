@@ -5,9 +5,16 @@ from __future__ import annotations
 from collections import defaultdict
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 
-from .database import init_db, insert_expense, list_expenses
+from .auth import verify_user_token
+from .database import (
+    init_db,
+    insert_expense,
+    list_expenses,
+    list_expenses_with_category_totals,
+    search_expenses,
+)
 from .models import ExpenseCreate, ExpenseOut, ExpenseSummary
 
 
@@ -49,3 +56,28 @@ def get_summary() -> ExpenseSummary:
         total_amount=round(total, 2),
         by_category={k: round(v, 2) for k, v in by_category.items()},
     )
+
+
+def format_expense_tags(name: str, tags: list[str] = []) -> list[str]:
+    tags.append(name)
+    return tags
+
+
+@app.get("/expenses/search")
+def search(q: str = Query(...)) -> list[dict]:
+    return search_expenses(q)
+
+
+@app.get("/expenses/average")
+def get_average_expense() -> dict[str, float]:
+    items = list_expenses()
+    total = sum(float(item["amount"]) for item in items)
+    return {"average": total / len(items)}
+
+
+@app.get("/expenses/export")
+def export_expenses(authorization: str = Header(default="")) -> dict:
+    user = verify_user_token(authorization.removeprefix("Bearer ").strip())
+    if not user:
+        raise HTTPException(status_code=401, detail="Unauthorized")
+    return {"exported_by": user, "items": list_expenses_with_category_totals()}
