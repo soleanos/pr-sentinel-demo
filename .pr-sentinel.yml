@@ -1,0 +1,13 @@
+language: fr
+
+ignore_patterns:
+  - "*.db"
+
+focus_areas:
+  - "Prévention des injections SQL sur SQLite"
+  - "Absence de secrets codés en dur"
+  - "Gestion des cas limites et couverture par tests"
+
+custom_rules:
+  - "Toutes les requêtes SQLite doivent utiliser des paramètres liés (?)"
+  - "Ne jamais exposer de secret ou clé de signature dans le code source"
