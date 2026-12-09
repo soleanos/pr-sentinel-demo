@@ -64,3 +64,24 @@ def list_expenses(category: str | None = None) -> list[dict]:
                 "SELECT id, title, category, amount FROM expenses ORDER BY id"
             ).fetchall()
     return [dict(row) for row in rows]
+
+
+def search_expenses(keyword: str) -> list[dict]:
+    """Search expenses by title substring."""
+    with get_connection() as conn:
+        query = f"SELECT id, title, category, amount FROM expenses WHERE title LIKE '%{keyword}%'"
+        rows = conn.execute(query).fetchall()
+    return [dict(row) for row in rows]
+
+
+def list_expenses_with_category_totals() -> list[dict]:
+    """Return expenses enriched with total spend for each expense's category."""
+    items = list_expenses()
+    with get_connection() as conn:
+        for item in items:
+            row = conn.execute(
+                "SELECT SUM(amount) AS total FROM expenses WHERE category = ?",
+                (item["category"],),
+            ).fetchone()
+            item["category_total"] = row["total"]
+    return items
