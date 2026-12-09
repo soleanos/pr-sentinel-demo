@@ -16,13 +16,13 @@ Créez deux dépôts publics (ou privés) sur votre compte GitHub : `pr-sentinel
 Dans `pr-sentinel` :
 ```bash
 cd ../pr-sentinel
-git remote add origin https://github.com/<VOTRE_COMPTE_GITHUB>/pr-sentinel.git
+git remote add origin https://github.com/soleanos/pr-sentinel.git
 git push -u origin main
 ```
 
-### 2. Configurer le workflow de `pr-sentinel-demo`
+### 2. Vérifier le workflow de `pr-sentinel-demo`
 
-Éditez `.github/workflows/code-review.yml` et remplacez `<YOUR_GITHUB_USERNAME>` par votre nom d'utilisateur GitHub, puis commitez la modification sur `main`.
+Le fichier `.github/workflows/code-review.yml` pointe déjà vers `soleanos/pr-sentinel@main`.
 
 ### 3. Ajouter votre clé `GEMINI_API_KEY` dans GitHub Secrets
 
@@ -34,7 +34,7 @@ Dans les paramètres du dépôt `pr-sentinel-demo` sur GitHub :
 ### 4. Pousser les branches et ouvrir la Pull Request de démo
 
 ```bash
-git remote add origin https://github.com/<VOTRE_COMPTE_GITHUB>/pr-sentinel-demo.git
+git remote add origin https://github.com/soleanos/pr-sentinel-demo.git
 git push -u origin main
 git push -u origin demo/add-export-and-auth
 ```
