@@ -25,7 +25,7 @@ jobs:
         with:
           gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          model: gemini-2.5-flash
+          model: gemini-flash-latest
           language: fr
           review-event: COMMENT
           max-comments: "15"
